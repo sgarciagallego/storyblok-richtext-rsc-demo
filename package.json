@@ -1,0 +1,39 @@
+{
+	"name": "storyblok-richtext-rsc-demo",
+	"version": "1.0.0",
+	"private": true,
+	"type": "module",
+	"packageManager": "pnpm@11.13.1",
+	"engines": {
+		"node": ">=20.9.0"
+	},
+	"scripts": {
+		"prepare": "lefthook install",
+		"dev": "next dev",
+		"build": "next build",
+		"start": "next start",
+		"test": "playwright test",
+		"compare": "node scripts/compare.mjs",
+		"check": "biome check",
+		"fix": "biome check --write",
+		"typecheck": "tsc --noEmit"
+	},
+	"dependencies": {
+		"@storyblok/react": "8.0.0",
+		"@storyblok/richtext": "5.5.2",
+		"next": "16.4.6",
+		"react": "19.3.1",
+		"react-dom": "19.3.1"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "2.5.14",
+		"@commitlint/cli": "^21.2.2",
+		"@commitlint/config-conventional": "^21.2.2",
+		"@commitlint/types": "21.2.0",
+		"@playwright/test": "1.57.0",
+		"@types/node": "24.13.2",
+		"@types/react": "19.2.17",
+		"lefthook": "2.1.14",
+		"typescript": "^7.0.2"
+	}
+}

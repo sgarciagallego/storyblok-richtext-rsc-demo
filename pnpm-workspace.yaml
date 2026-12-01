@@ -1,0 +1,4 @@
+allowBuilds:
+  lefthook: true
+minimumReleaseAgeExclude:
+  - '@storyblok/react@8.0.0'
