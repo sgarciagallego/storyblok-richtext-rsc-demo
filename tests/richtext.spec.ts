@@ -1,0 +1,65 @@
+import { expect, test } from '@playwright/test';
+
+test('rendering the raw document fails the whole page', async ({ request }) => {
+	const response = await request.get('/raw');
+	expect(response.status()).toBe(500);
+});
+
+test('the cleaned document renders without inline styles', async ({ page }) => {
+	const response = await page.goto('/clean');
+	expect(response?.status()).toBe(200);
+	await expect(page.locator('main [style]')).toHaveCount(0);
+	await expect(page.locator('main mark')).toHaveCount(0);
+	await expect(
+		page.getByRole('link', { name: 'full terms' }).first()
+	).toHaveAttribute('href', '/terms');
+});
+
+test('each instance sets its own heading and paragraph sizes', async ({
+	page,
+}) => {
+	await page.goto('/clean');
+	await expect(
+		page.getByTestId('hero').getByRole('heading', { level: 2 })
+	).toHaveClass('heading heading-lg');
+	await expect(
+		page.getByTestId('sidebar').getByRole('heading', { level: 2 })
+	).toHaveClass('heading heading-sm');
+	await expect(page.getByTestId('hero').locator('p').first()).toHaveClass(
+		'body body-lg'
+	);
+	await expect(page.getByTestId('sidebar').locator('p').first()).toHaveClass(
+		'body body-sm'
+	);
+});
+
+test('editor formatting reaches the page as inline styles', async ({
+	page,
+}) => {
+	await page.goto('/inline');
+	await expect(page.locator('h2')).toHaveAttribute(
+		'style',
+		'text-align:center'
+	);
+	await expect(page.locator('p').first()).toHaveAttribute(
+		'style',
+		'text-align:right'
+	);
+	await expect(page.locator('span[style="color:#000000"]')).toHaveCount(1);
+	await expect(
+		page.locator('mark[style="background-color:#fff200"]')
+	).toHaveCount(1);
+});
+
+test('a strict style-src policy blocks those inline styles', async ({
+	page,
+}) => {
+	const violations: string[] = [];
+	page.on('console', message => {
+		if (message.text().includes('Content Security Policy'))
+			violations.push(message.text());
+	});
+	await page.goto('/inline');
+	await expect(page.locator('h2')).toHaveCSS('text-align', 'start');
+	expect(violations.length).toBeGreaterThan(0);
+});
