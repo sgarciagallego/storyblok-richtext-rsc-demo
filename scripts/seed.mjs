@@ -1,3 +1,10 @@
+// Writes the demo's rich text into a real Storyblok space through the
+// Management API, then reads it back to check whether the link's custom
+// `style` string survived. Fill in .env.local, then run `pnpm seed`. Running
+// it again updates the same story. Use a test space, not a client one.
+
+// Node 22.18 and later can import TypeScript directly, so the seed writes the
+// exact rich text the local routes render.
 import { article } from '../src/lib/article.ts';
 
 const space = process.env.STORYBLOK_SPACE_ID;
@@ -5,6 +12,8 @@ const token = process.env.STORYBLOK_PERSONAL_TOKEN;
 const region = process.env.STORYBLOK_REGION ?? 'eu';
 const slug = 'richtext-check';
 
+// Each region has its own Management API host, and a space can only be
+// reached through the region it was created in.
 const hosts = {
 	eu: 'https://mapi.storyblok.com',
 	us: 'https://api-us.storyblok.com',
@@ -21,6 +30,8 @@ if (!space || !token) {
 
 const base = `${hosts[region]}/v1/spaces/${space}`;
 
+// A small wrapper around fetch. Personal access tokens go in the
+// Authorization header as they are, with no Bearer prefix.
 async function mapi(path, init = {}) {
 	const response = await fetch(`${base}${path}`, {
 		...init,
@@ -37,11 +48,13 @@ async function mapi(path, init = {}) {
 	return body;
 }
 
+// Collects every link mark in the tree, however deeply it's nested.
 const findLinks = node => [
 	...(node.marks ?? []).filter(mark => mark.type === 'link'),
 	...(node.content ?? []).flatMap(findLinks),
 ];
 
+// 1. Make sure there's a content type with a single rich text field.
 const { components } = await mapi('/components');
 
 if (!components.some(component => component.name === 'article')) {
@@ -59,6 +72,8 @@ if (!components.some(component => component.name === 'article')) {
 	process.stdout.write('[seed] Created the article content type.\n');
 }
 
+// 2. Create the story, or update it if it already exists. `publish: 1`
+// publishes it in the same request.
 const story = {
 	name: 'Rich text check',
 	slug,
@@ -79,6 +94,7 @@ process.stdout.write(
 	`[seed] Saved and published ${slug} as story ${saved.story.id}.\n`
 );
 
+// 3. Read the story back to see what Storyblok actually stored.
 const { story: stored } = await mapi(`/stories/${saved.story.id}`);
 const [link] = findLinks(stored.content.text);
 

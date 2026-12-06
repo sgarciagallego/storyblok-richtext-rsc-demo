@@ -1,3 +1,4 @@
+// Each test checks one claim from the post.
 import { expect, test } from '@playwright/test';
 
 test('rendering the raw document fails the whole page', async ({ request }) => {
@@ -54,16 +55,19 @@ test('editor formatting reaches the page as inline styles', async ({
 test('a strict style-src policy blocks those inline styles', async ({
 	page,
 }) => {
+	// The browser reports blocked styles as console messages.
 	const violations: string[] = [];
 	page.on('console', message => {
 		if (message.text().includes('Content Security Policy'))
 			violations.push(message.text());
 	});
 	await page.goto('/inline');
+	// `start` is the default, so the centre alignment never applied.
 	await expect(page.locator('h2')).toHaveCSS('text-align', 'start');
 	expect(violations.length).toBeGreaterThan(0);
 });
 
+// These need a seeded space, and are skipped without a preview token.
 test.describe('a real Storyblok space', () => {
 	test.skip(
 		!process.env.STORYBLOK_PREVIEW_TOKEN,
@@ -73,6 +77,8 @@ test.describe('a real Storyblok space', () => {
 	test('the raw style string survives the APIs and fails the page', async ({
 		request,
 	}) => {
+		// Check the story loads first, so a bad token can't make /live fail
+		// for the wrong reason.
 		const story = await request.get('/live/clean');
 		expect(story.status()).toBe(200);
 

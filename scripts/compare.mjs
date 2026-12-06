@@ -1,3 +1,7 @@
+// Renders the same rich text cases through three versions of
+// @storyblok/react and prints the HTML or the error for each. Every version is
+// installed into its own temporary folder, so this project's node_modules is
+// never touched. Run it with `pnpm compare`.
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
@@ -5,6 +9,8 @@ import os from 'node:os';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
+// Each SDK version, the richtext version it should pull in, and where its
+// renderer lives inside the package. The entry point moved in v8.
 const versions = [
 	{ react: '7.2.0', richtext: '5.2.0', entry: 'dist/rsc.mjs' },
 	{ react: '7.5.2', richtext: '5.5.2', entry: 'dist/rsc.mjs' },
@@ -27,6 +33,8 @@ const link = custom =>
 		{ type: 'link', attrs: { href: '/a', linktype: 'url', custom } },
 	]);
 
+// One case per kind of editor formatting. The last three hold the raw style
+// strings that make React throw.
 const cases = {
 	'paragraph textAlign': paragraph({ textAlign: 'center' }),
 	'heading textAlign': {
@@ -84,6 +92,8 @@ for (const version of versions) {
 		const sdk = fs.realpathSync(
 			path.join(directory, 'node_modules/@storyblok/react')
 		);
+		// Read the richtext version pnpm actually installed, rather than
+		// trusting the expected one.
 		const resolved = JSON.parse(
 			fs.readFileSync(path.join(sdk, '../richtext/package.json'), 'utf8')
 		).version;
@@ -98,6 +108,8 @@ for (const version of versions) {
 
 		for (const [name, document] of Object.entries(cases)) {
 			try {
+				// Rendering to a string outside Next.js reports each error per
+				// case instead of stopping the script.
 				const html = renderToString(
 					React.createElement(React.Fragment, null, render(document))
 				);
