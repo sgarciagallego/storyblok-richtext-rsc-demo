@@ -11,6 +11,8 @@ This project shows both, and the fix: clean the rich text JSON before it reaches
 - `/raw` renders the rich text as it is. A link with a custom `style` attribute takes the page down with a 500.
 - `/inline` renders it without that link. It works, but alignment, colour and highlights come out as inline styles, and the page's `style-src 'self'` policy blocks them.
 - `/clean` runs the rich text through `cleanRichText` first, then renders it twice at different sizes using the `data` prop.
+- `/imported` runs HTML with a styled link through Storyblok's own importer, `htmlToStoryblokRichtext`, and renders the result. The importer keeps the link's `style` string, so this page fails with a 500 too.
+- `/imported/clean` cleans the imported rich text first.
 
 ## Against a real space
 
@@ -53,4 +55,5 @@ pnpm test
 - `src/app/db/storyblok.ts` reads the seeded story through the Content Delivery API.
 - `src/utils/cleanRichText.ts` removes the attributes and marks your site doesn't accept.
 - `src/components/molecules/typowrapper` renders cleaned rich text through custom heading and paragraph components, sized per instance.
-- `src/lib/article.ts` is the rich text used on every route.
+- `src/lib/article.ts` is the rich text used on the local routes.
+- `src/lib/imported.ts` turns HTML into rich text with Storyblok's importer.
