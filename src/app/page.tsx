@@ -15,6 +15,14 @@ const routes: { href: string; text: string }[] = [
 		text: 'The rich text cleaned before it renders, shown twice at different sizes.',
 	},
 	{
+		href: '/imported',
+		text: "HTML with a styled link, run through Storyblok's own HTML importer. The importer keeps the style string, so this page fails too.",
+	},
+	{
+		href: '/imported/clean',
+		text: 'The imported HTML, cleaned before it renders.',
+	},
+	{
 		href: '/live',
 		text: 'The same rich text, written to a real Storyblok space through the Management API and read back through the Content Delivery API. Storyblok keeps the style string, so this page fails too.',
 	},
