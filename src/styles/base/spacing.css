@@ -1,0 +1,41 @@
+@theme static {
+	--breakpoint-*: initial;
+	--breakpoint-xs: 320px;
+	--breakpoint-sm: 480px;
+	--breakpoint-md: 576px;
+	--breakpoint-lg: 768px;
+	--breakpoint-xl: 1200px;
+	--breakpoint-2xl: 1408px;
+	--breakpoint-3xl: 1616px;
+	--breakpoint-4xl: 1824px;
+
+	--spacing-x1: 0.0625rem;
+	--spacing-x2: 0.125rem;
+	--spacing-x3: 0.25rem;
+	--spacing-x4: 0.5rem;
+	--spacing-x5: 1rem;
+	--spacing-x6: 2rem;
+	--spacing-x7: 4rem;
+	--spacing-x8: 8rem;
+
+	--spacing-layer: var(--spacing-x3);
+	--spacing-layer-x2: var(--spacing-x5);
+
+	--radius-*: initial;
+	--radius-parent: var(--spacing-x4);
+	--radius-child: var(--spacing-x3);
+}
+
+@utility app {
+	width: calc(100% - var(--spacing-x7));
+	margin: var(--spacing-x6) auto;
+
+	@media (min-width: 576px) {
+		width: 100%;
+		max-width: calc(576px - var(--spacing-x7));
+		margin: var(--spacing-x7) auto;
+	}
+	@media (min-width: 768px) {
+		max-width: calc(768px - var(--spacing-x7));
+	}
+}
