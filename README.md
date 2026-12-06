@@ -50,6 +50,7 @@ pnpm test
 
 ## Where to look
 
+- `src/app/db/storyblok.ts` reads the seeded story through the Content Delivery API.
 - `src/utils/cleanRichText.ts` removes the attributes and marks your site doesn't accept.
 - `src/components/molecules/typowrapper` renders cleaned rich text through custom heading and paragraph components, sized per instance.
 - `src/lib/article.ts` is the rich text used on every route.

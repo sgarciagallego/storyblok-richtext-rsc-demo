@@ -9,15 +9,16 @@ const apiClient = createApiClient({
 	region: (process.env.STORYBLOK_REGION ?? 'eu') as Region,
 });
 
-// Reads the story written by `pnpm seed` through the Content Delivery API.
-export async function getArticle(): Promise<RichText> {
+export async function getArticle() {
 	const { data, error } = await apiClient.stories.get('richtext-check', {
 		query: { version: 'draft' },
 	});
 
-	if (error || !data) throw error ?? new Error('No story returned');
+	if (error || !data) {
+		throw new Error('Expected the richtext-check story. Run pnpm seed.', {
+			cause: error,
+		});
+	}
 
-	// The SDK types the field as its own rich text shape; the demo's cleaner
-	// works on the narrower RichText type, so cast through unknown.
 	return (data.story.content as unknown as { text: RichText }).text;
 }

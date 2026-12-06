@@ -1,20 +1,9 @@
-// Writes the demo's rich text into a real Storyblok space through the
-// Management API, then reads it back to see whether the link's custom
-// `style` attribute survived the round trip.
 import { article } from '../src/lib/article.ts';
 
-const {
-	STORYBLOK_SPACE_ID: space,
-	STORYBLOK_PERSONAL_TOKEN: token,
-	STORYBLOK_REGION: region = 'eu',
-} = process.env;
-
-if (!space || !token) {
-	console.error(
-		'Set STORYBLOK_SPACE_ID and STORYBLOK_PERSONAL_TOKEN in .env.local'
-	);
-	process.exit(1);
-}
+const space = process.env.STORYBLOK_SPACE_ID;
+const token = process.env.STORYBLOK_PERSONAL_TOKEN;
+const region = process.env.STORYBLOK_REGION ?? 'eu';
+const slug = 'richtext-check';
 
 const hosts = {
 	eu: 'https://mapi.storyblok.com',
@@ -23,9 +12,16 @@ const hosts = {
 	ap: 'https://api-ap.storyblok.com',
 };
 
+if (!space || !token) {
+	process.stderr.write(
+		'[seed] Set STORYBLOK_SPACE_ID and STORYBLOK_PERSONAL_TOKEN in .env.local.\n'
+	);
+	process.exit(1);
+}
+
 const base = `${hosts[region]}/v1/spaces/${space}`;
 
-const mapi = async (path, init = {}) => {
+async function mapi(path, init = {}) {
 	const response = await fetch(`${base}${path}`, {
 		...init,
 		headers: { Authorization: token, 'Content-Type': 'application/json' },
@@ -34,19 +30,18 @@ const mapi = async (path, init = {}) => {
 
 	if (!response.ok) {
 		throw new Error(
-			`${init.method ?? 'GET'} ${path}: ${response.status} ${JSON.stringify(body)}`
+			`${init.method ?? 'GET'} ${path} returned ${response.status}: ${JSON.stringify(body)}`
 		);
 	}
 
 	return body;
-};
+}
 
 const findLinks = node => [
 	...(node.marks ?? []).filter(mark => mark.type === 'link'),
 	...(node.content ?? []).flatMap(findLinks),
 ];
 
-// 1. An "article" content type with a single rich text field
 const { components } = await mapi('/components');
 
 if (!components.some(component => component.name === 'article')) {
@@ -61,11 +56,9 @@ if (!components.some(component => component.name === 'article')) {
 			},
 		}),
 	});
-	console.log('Created the article content type');
+	process.stdout.write('[seed] Created the article content type.\n');
 }
 
-// 2. The story, created or updated, then published
-const slug = 'richtext-check';
 const story = {
 	name: 'Rich text check',
 	slug,
@@ -82,15 +75,18 @@ const saved = stories.length
 			body: JSON.stringify({ story, publish: 1 }),
 		});
 
-console.log(`Saved and published "${slug}" (story ${saved.story.id})`);
+process.stdout.write(
+	`[seed] Saved and published ${slug} as story ${saved.story.id}.\n`
+);
 
-// 3. Did the Management API keep the raw style string?
 const { story: stored } = await mapi(`/stories/${saved.story.id}`);
 const [link] = findLinks(stored.content.text);
 
-console.log('Link attributes as stored:', JSON.stringify(link?.attrs));
-console.log(
+process.stdout.write(
+	`[seed] Link attributes as stored: ${JSON.stringify(link?.attrs)}\n`
+);
+process.stdout.write(
 	link?.attrs?.custom?.style
-		? 'The Management API kept the raw style string. /live should return a 500.'
-		: 'The Management API dropped the raw style string. /live should render.'
+		? '[seed] The Management API kept the raw style string, so /live should return a 500.\n'
+		: '[seed] The Management API dropped the raw style string, so /live should render.\n'
 );

@@ -1,29 +1,29 @@
 import Link from 'next/link';
 
-const routes = [
+const routes: { href: string; status: number; text: string }[] = [
 	{
 		href: '/raw',
-		status: '500',
+		status: 500,
 		text: 'The rich text as it is. A link with a custom style attribute takes the page down.',
 	},
 	{
 		href: '/inline',
-		status: '200',
+		status: 200,
 		text: "The same rich text without that link. Alignment, colour and highlights come out as inline styles, and this page's style-src 'self' policy blocks them.",
 	},
 	{
 		href: '/clean',
-		status: '200',
+		status: 200,
 		text: 'The rich text cleaned before it renders, shown twice at different sizes.',
 	},
 	{
 		href: '/live',
-		status: '500',
+		status: 500,
 		text: 'The same rich text, written to a real Storyblok space through the Management API and read back through the Content Delivery API. Storyblok keeps the style string, so this page fails too.',
 	},
 	{
 		href: '/live/clean',
-		status: '200',
+		status: 200,
 		text: 'The story from the real space, cleaned before it renders.',
 	},
 ];
