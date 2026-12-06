@@ -10,6 +10,7 @@
 	"scripts": {
 		"prepare": "lefthook install",
 		"dev": "next dev",
+		"dev:https": "next dev --experimental-https",
 		"build": "next build",
 		"start": "next start",
 		"test": "playwright test",

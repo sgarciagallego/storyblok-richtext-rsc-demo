@@ -43,3 +43,6 @@ lefthook-local.yml
 # playwright
 /test-results/
 /playwright-report/
+
+# local HTTPS certificates for the Visual Editor
+/certificates
