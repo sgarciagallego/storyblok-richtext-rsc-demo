@@ -12,6 +12,22 @@ This project shows both, and the fix: clean the rich text JSON before it reaches
 - `/inline` renders it without that link. It works, but alignment, colour and highlights come out as inline styles, and the page's `style-src 'self'` policy blocks them.
 - `/clean` runs the rich text through `cleanRichText` first, then renders it twice at different sizes using the `data` prop.
 
+## Against a real space
+
+The routes above use a local copy of the rich text. These two use a real Storyblok space instead, to check whether the problem survives Storyblok's own APIs.
+
+- `/live` fetches the story through the Content Delivery API and renders it as it is.
+- `/live/clean` fetches the same story and runs it through `cleanRichText` first.
+
+Use a personal test space. Copy `.env.example` to `.env.local` and fill in the space ID, region, a personal access token and a preview token. Then:
+
+```bash
+pnpm seed
+pnpm build && pnpm start
+```
+
+`pnpm seed` creates an `article` content type with one rich text field, writes the demo's rich text to a story called `richtext-check` through the Management API, publishes it, then reads it back and prints the link's attributes as stored. If the custom `style` string is still there, `/live` returns a 500. If Storyblok dropped it, `/live` renders.
+
 ## Getting started
 
 ```bash
