@@ -2,13 +2,17 @@ import { createApiClient } from '@storyblok/api-client';
 
 import type { RichText } from '@/utils/cleanRichText';
 
-// The client only accepts its own region names, so the env string is narrowed
-// to that type.
+/*
+ * The client only accepts its own region names, so the env string is cast to
+ * that type.
+ */
 type Region = Parameters<typeof createApiClient>[0]['region'];
 
-// @storyblok/react 8 doesn't fetch content itself, so the demo uses
-// @storyblok/api-client. A preview token can read drafts; a public token only
-// sees published content.
+/*
+ * @storyblok/react 8 doesn't fetch content itself, so the demo uses
+ * @storyblok/api-client. A preview token can read drafts; a public token only
+ * sees published content.
+ */
 const apiClient = createApiClient({
 	accessToken: process.env.STORYBLOK_PREVIEW_TOKEN ?? '',
 	region: (process.env.STORYBLOK_REGION ?? 'eu') as Region,
@@ -23,8 +27,10 @@ const apiClient = createApiClient({
  */
 export async function getArticle() {
 	const { data, error } = await apiClient.stories.get('richtext-check', {
-		// The latest saved version, so changes made in the Visual Editor show
-		// up without publishing.
+		/*
+		 * The latest saved version, so changes made in the Visual Editor show
+		 * up without publishing.
+		 */
 		query: { version: 'draft' },
 	});
 
@@ -34,7 +40,10 @@ export async function getArticle() {
 		});
 	}
 
-	// The SDK types rich text fields its own way. Cast to the demo's looser
-	// RichText type, which is what cleanRichText walks.
+	/*
+	 * The SDK's type for rich text fields doesn't match the demo's looser
+	 * RichText type, which is what cleanRichText walks, so the content is cast
+	 * through unknown.
+	 */
 	return (data.story.content as unknown as { text: RichText }).text;
 }

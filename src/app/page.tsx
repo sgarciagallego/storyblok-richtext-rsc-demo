@@ -38,8 +38,10 @@ export default function HomePage() {
 			<ul>
 				{routes.map(route => (
 					<li key={route.href}>
-						{/* No prefetching: some routes fail on purpose, and
-						prefetching them would log errors before anyone clicks. */}
+						{/*
+						 * Prefetching is off because some routes fail on
+						 * purpose, and would log errors before anyone clicks.
+						 */}
 						<Link href={route.href} prefetch={false}>
 							{route.href}
 						</Link>

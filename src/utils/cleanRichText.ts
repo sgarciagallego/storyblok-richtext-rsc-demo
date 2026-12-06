@@ -13,18 +13,24 @@ export type RichText = {
 	content?: RichText[];
 };
 
-// Attributes that turn into inline styles. `textAlign` comes from the
-// alignment buttons, `color` from text colour, and `style` is the raw string
-// that makes React throw.
+/*
+ * Attributes that turn into inline styles. `textAlign` comes from the alignment
+ * buttons, `color` from text colour, and `style` is the raw string that makes
+ * React throw.
+ */
 const blockedAttrs = new Set(['textAlign', 'style', 'color']);
 
-// Marks that only exist to add inline styles. The text inside them stays;
-// only the formatting goes.
+/*
+ * Marks that only exist to add inline styles. Removing a mark keeps the text
+ * inside it.
+ */
 const blockedMarks = new Set(['textStyle', 'highlight']);
 
-// Links keep any custom attributes an editor adds under `attrs.custom`, and
-// the renderer copies them straight onto the <a>. That object gets cleaned
-// too, or a `style` string hidden there would still get through.
+/*
+ * Links keep any custom attributes an editor adds under `attrs.custom`, and the
+ * renderer copies them straight onto the <a>. That object gets cleaned too, or
+ * a `style` string hidden there would still get through.
+ */
 const cleanAttrs = (attrs: Attrs = {}) => {
 	const kept = Object.fromEntries(
 		Object.entries(attrs).filter(([key]) => !blockedAttrs.has(key))

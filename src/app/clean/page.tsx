@@ -3,8 +3,10 @@ import { article } from '@/lib/article';
 
 export const dynamic = 'force-dynamic';
 
-// Cleans the rich text, then renders it twice at different sizes. The tests
-// check the two sections get different classes.
+/*
+ * Cleans the rich text, then renders it twice at different sizes. The tests
+ * check the two sections get different classes.
+ */
 export default function CleanPage() {
 	return (
 		<main>

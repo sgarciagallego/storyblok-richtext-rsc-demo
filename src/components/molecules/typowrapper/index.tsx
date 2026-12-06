@@ -13,8 +13,10 @@ type TypoData = {
 	paragraph: Size;
 };
 
-// Classes from your own CSS take the place of the inline styles the editor
-// would have added.
+/*
+ * Classes from your own CSS take the place of the inline styles the editor
+ * would have added.
+ */
 const headingSizes: Record<Size, string> = {
 	sm: 'heading heading-sm',
 	md: 'heading heading-md',

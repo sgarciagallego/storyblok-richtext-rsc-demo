@@ -3,8 +3,10 @@ import TypoWrapper from '@/components/molecules/typowrapper';
 
 export const dynamic = 'force-dynamic';
 
-// The story from the real space, cleaned before it renders. It needs the same
-// seeded story as /live.
+/*
+ * The story from the real space, cleaned before it renders. It needs the same
+ * seeded story as /live.
+ */
 export default async function LiveCleanPage() {
 	const text = await getArticle();
 

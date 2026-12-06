@@ -77,8 +77,10 @@ test.describe('a real Storyblok space', () => {
 	test('the raw style string survives the APIs and fails the page', async ({
 		request,
 	}) => {
-		// Check the story loads first, so a bad token can't make /live fail
-		// for the wrong reason.
+		/*
+		 * Check the story loads first, so a bad token can't make /live fail for
+		 * the wrong reason.
+		 */
 		const story = await request.get('/live/clean');
 		expect(story.status()).toBe(200);
 
