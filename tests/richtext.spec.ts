@@ -63,3 +63,31 @@ test('a strict style-src policy blocks those inline styles', async ({
 	await expect(page.locator('h2')).toHaveCSS('text-align', 'start');
 	expect(violations.length).toBeGreaterThan(0);
 });
+
+test.describe('a real Storyblok space', () => {
+	test.skip(
+		!process.env.STORYBLOK_PREVIEW_TOKEN,
+		'Set STORYBLOK_PREVIEW_TOKEN and run pnpm seed.'
+	);
+
+	test('the raw style string survives the APIs and fails the page', async ({
+		request,
+	}) => {
+		const story = await request.get('/live/clean');
+		expect(story.status()).toBe(200);
+
+		const response = await request.get('/live');
+		expect(response.status()).toBe(500);
+	});
+
+	test('the cleaned story renders without inline styles', async ({
+		page,
+	}) => {
+		const response = await page.goto('/live/clean');
+		expect(response?.status()).toBe(200);
+		await expect(page.locator('main [style]')).toHaveCount(0);
+		await expect(
+			page.getByRole('link', { name: 'full terms' })
+		).toHaveAttribute('href', '/terms');
+	});
+});

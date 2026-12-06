@@ -1,4 +1,8 @@
+import fs from 'node:fs';
+
 import { defineConfig } from '@playwright/test';
+
+if (fs.existsSync('.env.local')) process.loadEnvFile('.env.local');
 
 export default defineConfig({
 	testDir: './tests',

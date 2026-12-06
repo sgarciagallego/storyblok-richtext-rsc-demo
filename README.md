@@ -37,7 +37,7 @@ pnpm dev
 
 ## Tests
 
-The Playwright tests build the app and run against the production server.
+The Playwright tests build the app and run against the production server. The two tests for `/live` and `/live/clean` read `.env.local` and only run once you've set a preview token and run `pnpm seed`. Without one, they're skipped.
 
 ```bash
 pnpm exec playwright install chromium
