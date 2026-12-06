@@ -14,11 +14,13 @@
 		"start": "next start",
 		"test": "playwright test",
 		"compare": "node scripts/compare.mjs",
+		"seed": "node --env-file-if-exists=.env.local scripts/seed.mjs",
 		"check": "biome check",
 		"fix": "biome check --write",
 		"typecheck": "tsc --noEmit"
 	},
 	"dependencies": {
+		"@storyblok/api-client": "0.15.0",
 		"@storyblok/react": "8.0.0",
 		"@storyblok/richtext": "5.5.2",
 		"next": "16.4.6",

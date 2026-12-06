@@ -8,6 +8,9 @@ importers:
 
   .:
     dependencies:
+      '@storyblok/api-client':
+        specifier: 0.15.0
+        version: 0.15.0
       '@storyblok/react':
         specifier: 8.0.0
         version: 8.0.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -450,6 +453,9 @@ packages:
     resolution: {integrity: sha512-fCTuZK4QBa+39Oz9l4OGfJfz+GpwCp3AqO7Zch3to99xHPgstVsRFpeQ8LNd2o1Gv8raL2mCFwiaHh7bFSp5DQ==}
     engines: {node: '>=22'}
 
+  '@storyblok/api-client@0.15.0':
+    resolution: {integrity: sha512-jQ/sqXtLhGH212Uxk13CoTbRWaGJWAWOcNnrjPgMYaYJe3UJhEFrC7qKmiDAv+8xe5xlrJec7Eoyz9Eg59KbWw==}
+
   '@storyblok/live-preview@0.10.1':
     resolution: {integrity: sha512-PWnap+qWs7687kq63JHV3QZWcVscSvE7/wGFJZRk0vOSWGCl9hqm6mgNwXGKBoTRrSmbJmmYPWBoHB7oEuq4oQ==}
 
@@ -461,6 +467,9 @@ packages:
     peerDependencies:
       react: ^18 || ^19
       react-dom: ^18 || ^19
+
+  '@storyblok/region-helper@1.7.0':
+    resolution: {integrity: sha512-BPpceLaPUKiiyezFkdg/e6vw9FFgn1KfBHLdpqSxiusd2LjuginYw4S/5DBYOowuvb8z3stcHwPHiERGWYe2Nw==}
 
   '@storyblok/richtext@5.5.2':
     resolution: {integrity: sha512-fEcsUW5cyv8O0ZeMe1cDRYNG79qthfwFV53wgYFoBMvAHb1iyDPGe1tg5o4vnIx392ssCbA+1IyaQyoSnBczGg==}
@@ -907,6 +916,10 @@ packages:
 
   json-schema-traverse@1.0.0:
     resolution: {integrity: sha512-NM8/P9n3XjXhIZn1lLhkFaACTOURQXjWhV4BA/RnOv8xvgqtqpAX9IO4mRQxSx1Rlo4tqzeqb0sOlruaOy3dug==}
+
+  ky@1.14.3:
+    resolution: {integrity: sha512-9zy9lkjac+TR1c2tG+mkNSVlyOpInnWdSMiue4F+kq8TwJSgv6o8jhLRg8Ho6SnZ9wOYUq/yozts9qQCfk7bIw==}
+    engines: {node: '>=18'}
 
   lefthook-darwin-arm64@2.1.14:
     resolution: {integrity: sha512-VMUAqY81+8ph7Mc0iROd3JWqj2sOuK7SYDyd8ZgzYVKChCt+Nnz8ehd4gUwprJy7QI28IFSUh1M3wnIRiYh+fA==}
@@ -1534,6 +1547,11 @@ snapshots:
 
   '@simple-libs/stream-utils@2.0.0': {}
 
+  '@storyblok/api-client@0.15.0':
+    dependencies:
+      '@storyblok/region-helper': 1.7.0
+      ky: 1.14.3
+
   '@storyblok/live-preview@0.10.1':
     dependencies:
       '@storyblok/preview-bridge': 2.10.0
@@ -1552,6 +1570,8 @@ snapshots:
     transitivePeerDependencies:
       - bufferutil
       - utf-8-validate
+
+  '@storyblok/region-helper@1.7.0': {}
 
   '@storyblok/richtext@5.5.2':
     dependencies:
@@ -1937,6 +1957,8 @@ snapshots:
   json-parse-even-better-errors@2.3.1: {}
 
   json-schema-traverse@1.0.0: {}
+
+  ky@1.14.3: {}
 
   lefthook-darwin-arm64@2.1.14:
     optional: true
