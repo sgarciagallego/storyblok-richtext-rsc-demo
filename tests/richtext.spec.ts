@@ -73,7 +73,10 @@ test("Storyblok's HTML importer keeps a link's style string", async ({
 	request,
 }) => {
 	// The importer turns the link's inline style into a custom attribute.
-	const [link] = imported.content?.[0]?.content?.[1]?.marks ?? [];
+	const link = imported.content
+		?.flatMap(node => node.content ?? [])
+		.flatMap(node => node.marks ?? [])
+		.find(mark => mark.type === 'link');
 	expect(link?.attrs?.custom).toEqual({ style: 'font-weight: bold' });
 
 	const response = await request.get('/imported');
@@ -84,6 +87,7 @@ test('the cleaned import renders without inline styles', async ({ page }) => {
 	const response = await page.goto('/imported/clean');
 	expect(response?.status()).toBe(200);
 	await expect(page.locator('main [style]')).toHaveCount(0);
+	await expect(page.locator('main mark')).toHaveCount(0);
 	await expect(
 		page.getByRole('link', { name: 'full terms' })
 	).toHaveAttribute('href', '/terms');
