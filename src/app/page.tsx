@@ -1,10 +1,14 @@
 import Link from 'next/link';
 
-// Every route in the demo, with what it shows.
+// Every route in the demo, in the order to present them, with what it shows.
 const routes: { href: string; text: string }[] = [
 	{
 		href: '/raw',
 		text: 'The rich text as it is. A link with a custom style attribute takes the page down.',
+	},
+	{
+		href: '/imported',
+		text: "The same content as HTML with inline styles, run through Storyblok's own HTML importer. The importer keeps the link's style string, so this page fails too.",
 	},
 	{
 		href: '/inline',
@@ -13,10 +17,6 @@ const routes: { href: string; text: string }[] = [
 	{
 		href: '/clean',
 		text: 'The rich text cleaned before it renders, shown twice at different sizes.',
-	},
-	{
-		href: '/imported',
-		text: "The same content as HTML with inline styles, run through Storyblok's own HTML importer. The importer keeps the link's style string, so this page fails too.",
 	},
 	{
 		href: '/imported/clean',
