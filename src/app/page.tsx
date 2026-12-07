@@ -16,7 +16,7 @@ const routes: { href: string; text: string }[] = [
 	},
 	{
 		href: '/imported',
-		text: "HTML with a styled link, run through Storyblok's own HTML importer. The importer keeps the style string, so this page fails too.",
+		text: "The same content as HTML with inline styles, run through Storyblok's own HTML importer. The importer keeps the link's style string, so this page fails too.",
 	},
 	{
 		href: '/imported/clean',
